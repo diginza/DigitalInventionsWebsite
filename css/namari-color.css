@@ -130,8 +130,7 @@ a:hover, #header.nav-solid nav a:hover {
 /* Only apply the background image when screen width is 768px or more */
 @media (min-width: 768px) {
     #banner {
-        background: url("../images/banner-images/banner-image-1.jpg") no-repeat center top;
-        background-size: min(100%, 1440px) auto;
+        background: none;
     }
 }
 
@@ -365,4 +364,13 @@ h6 {
 #header .social-icons a:focus-visible,
 #header .social-icons a:focus-visible i {
     color: #A0BB40;
+}
+/* Reduce main section headings by one size on mobile. */
+@media (max-width: 767px) {
+    .section-title { font-size: 20px; }
+}
+
+@media (max-width: 767px) {
+    #banner h1.desktop-heading { font-size: 32px; line-height: 36px; }
+    #banner-content a.button[href="#about"] { display: none; }
 }

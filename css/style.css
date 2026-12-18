@@ -507,6 +507,7 @@ section {
 }
 
 #header.nav-solid {
+    top: 0;
     background: #fff;
     box-shadow: 2px 0px 3px rgba(0, 0, 0, 0.2);
     position: fixed !important;
@@ -2607,4 +2608,85 @@ a.enquiry-link:focus-visible {
         width: 100%;
         height: auto;
     }
+}
+/* The discovery selector only navigates; draft creation happens on a focus answer. */
+.discovery-interest-selector { display: grid; gap: 10px; }
+.discovery-interest-option { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #e6e6e6; border-radius: 10px; background: #fff; color: #333; text-decoration: none; }
+.discovery-interest-option > i:first-child { flex: 0 0 28px; text-align: center; font-size: 22px; color: #A0BB40; }
+.discovery-interest-option > span { flex: 1; min-width: 0; }
+.discovery-interest-option strong { display: block; font-size: 14px; }
+.discovery-interest-option small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; }
+.discovery-interest-option > i:last-child { font-size: 18px; color: #A0BB40; }
+.discovery-interest-option:hover { border-color: #D90081; background: #f5f5f5; color: #D90081; }
+.discovery-interest-option:hover > i:first-child,
+.discovery-interest-option:hover > i:last-child,
+.discovery-interest-option:hover strong,
+.discovery-interest-option:hover small { color: #D90081; }
+.discovery-interest-option:focus-visible { outline: 2px solid #A0BB40; outline-offset: 3px; }
+/* Align the contact card with the selector options, independently of intro wrapping. */
+#contact .contact-discovery-layout { clear: both; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; }
+#contact .contact-discovery-layout > #DiscoveryInterestHeading { margin: 0; }
+#contact .contact-details-card { padding: 24px; border-radius: 10px; background: #f5f5f5; }
+#contact .contact-details-card .icon { padding-left: 16px; }
+#contact .contact-details-card .icon-block-description { padding-left: 16px; padding-top: 40px; }
+#contact .contact-details-card .icon-block-description h4 { margin-bottom: 24px; }
+@media (min-width: 768px) {
+    #contact .contact-discovery-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 12px; }
+    #contact .contact-discovery-layout > #DiscoveryInterestHeading { grid-column: 1; grid-row: 1; }
+    #contact .discovery-interest-selector { grid-column: 1; grid-row: 2; }
+    #contact .contact-details-card { grid-column: 2; grid-row: 2; align-self: stretch; }
+}
+
+/* Desktop discovery entry alongside the hero introduction. */
+#banner .banner-interest-selector { display: grid; clear: both; margin: 0 20px; padding: 24px; border-radius: 10px; background: #70AB45; }
+@media (min-width: 768px) {
+    #banner-content.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; padding-top: 140px; padding-left: 20px; padding-right: 20px; }
+    #banner-content > .col-38 { float: none; width: auto; min-width: 0; padding: 0; }
+    #banner .section-heading:before { display: none; }
+    #banner h1 { padding-top: 0; margin-top: 0; }
+    #banner .banner-interest-selector { display: grid; align-self: start; margin: 0; }
+}
+
+#banner #BannerDiscoveryInterestHeading { margin: 0 0 6px; color: #fff; font-weight: 600; }
+
+#banner .banner-interest-selector .discovery-interest-option { background: #fff; }
+
+.discovery-interest-option.is-opening { border-color: #D90081; color: #D90081; }
+.discovery-interest-option.is-opening > i:first-child,
+.discovery-interest-option.is-opening > i:last-child,
+.discovery-interest-option.is-opening strong,
+.discovery-interest-option.is-opening small { color: #D90081; }
+@media (max-width: 480px) {
+    #banner .banner-interest-selector { margin-left: 0; margin-right: 0; }
+}
+
+@media (max-width: 767px) {
+    #banner #BannerDiscoveryInterestHeading { font-size: 12px; line-height: 1.5; font-weight: 400; }
+}
+
+#banner .banner-discovery-desktop-intro { margin: 0; }
+#banner .banner-discovery-mobile-intro { display: none; }
+@media (max-width: 767px) {
+    #banner .banner-discovery-desktop-intro { display: none; }
+    #banner .banner-discovery-mobile-intro { display: block; }
+    #banner .banner-discovery-mobile-intro h2 { margin: 0 0 8px; padding: 0; font-size: 14px; line-height: 1.5; font-weight: 700; color: #fff; }
+    #banner .banner-discovery-mobile-intro p { margin: 0; font-size: 12px; line-height: 1.5; font-weight: 400; color: #fff; }
+}
+@media (max-width: 767px) {
+    .discovery-interest-option strong { font-size: 12px; }
+    .discovery-interest-option small { font-size: 10px; }
+    .discovery-interest-option > i:first-child { font-size: 20px; flex-basis: 26px; }
+}
+/* Keep the Mission Assets heading full width, with supporting content beside the image. */
+#about .mission-assets-layout { clear: both; }
+#about .mission-assets-description { margin: 0 20px 8px; }
+@media (max-width: 480px) {
+    #about .mission-assets-description { margin-left: 0; margin-right: 0; }
+}
+@media (min-width: 768px) {
+    #about .mission-assets-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+    #about .mission-assets-copy { min-width: 0; }
+    #about .mission-asset-column { width: 33.333333%; }
+    #about .mission-funnel-mobile { display: flex; float: none; width: auto; align-items: center; justify-content: center; padding: 0 20px; }
+    #about .mission-funnel-mobile img { display: block; width: 100%; height: auto; }
 }
